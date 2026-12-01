@@ -1,7 +1,7 @@
 # Prerequisites
 *.d
 
-# Compiled Object files
+# Compiled Object Files
 *.slo
 *.lo
 *.o
@@ -11,23 +11,23 @@
 *.gch
 *.pch
 
-# Linker files
+# Linker Files
 *.ilk
 
 # Debugger Files
 *.pdb
 
-# Compiled Dynamic libraries
+# Compiled Dynamic Libraries
 *.so
 *.dylib
 *.dll
 *.so.*
 
-# Fortran module files
+# Fortran Module Files
 *.mod
 *.smod
 
-# Compiled Static libraries
+# Compiled Static Libraries
 *.lai
 *.la
 *.a
@@ -38,12 +38,12 @@
 *.out
 *.app
 
-# Build directories
+# Build Directories
 [Bb]uild/
 [Bb]uild-*/
-cmake-build-*/
+cmake-build*/
 
-# CMake generated files
+# CMake Generated Files
 CMakeFiles/
 CMakeCache.txt
 cmake_install.cmake
@@ -51,7 +51,7 @@ Makefile
 install_manifest.txt
 compile_commands.json
 
-# Temporary files
+# Temporary Files
 *.tmp
 *.log
 *.bak
@@ -60,9 +60,17 @@ compile_commands.json
 # vcpkg
 vcpkg_installed/
 
-# debug information files
+# Debug Information
 *.dwo
 
-# test output & cache
+# Test Output & Cache
 Testing/
 .cache/
+
+# IDE
+.vs/
+.idea/
+
+# OS
+.DS_Store
+Thumbs.db
