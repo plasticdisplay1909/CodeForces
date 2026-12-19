@@ -36,7 +36,9 @@ enum class TokenType : std::uint8_t {
     EndOfFile, Error,
 
     // Identifier and literal category
-    Identifier, IntLiteral, FloatLiteral, StringLiteral, CharLiteral
+    Identifier, IntLiteral, FloatLiteral, StringLiteral, CharLiteral,
+
+    Count,
 };
 
 

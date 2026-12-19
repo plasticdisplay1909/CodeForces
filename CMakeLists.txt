@@ -13,6 +13,7 @@ set(CMAKE_CXX_EXTENSIONS OFF)
 # Main executable
 add_executable(niyu
     src/main.cpp
+    src/lexer/token.cpp
 )
 
 # Header directories
