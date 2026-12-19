@@ -3,6 +3,7 @@
 #include <cstddef>
 #include <span>
 #include <string_view>
+#include <vector>
 
 #include "niyu/ast/ast.hpp"
 #include "niyu/lexer/token.hpp"
@@ -39,13 +40,17 @@ private:
     ast::StmtPtr parseDeclaration();
     ast::StmtPtr parseVariableDeclaration();
     ast::StmtPtr parseFunctionDeclaration();
+    bool matchType();  // consumes a type keyword or identifier
 
     // Statements (parser_statement.cpp)
     ast::StmtPtr parseStatement();
     ast::StmtPtr parseBlock();
     ast::StmtPtr parseIfStatement();
     ast::StmtPtr parseWhileStatement();
+    ast::StmtPtr parseForStatement();
     ast::StmtPtr parseReturnStatement();
+    ast::StmtPtr parseBreakStatement();
+    ast::StmtPtr parseContinueStatement();
     ast::StmtPtr parseExpressionStatement();
 
     // Expressions, Pratt parsing (parser_expression.cpp)
@@ -53,7 +58,10 @@ private:
     ast::ExprPtr parsePrefix();
     ast::ExprPtr parseInfix(ast::ExprPtr left, const Token& op);
     ast::ExprPtr parseCall(ast::ExprPtr callee);
+    ast::ExprPtr parseIndex(ast::ExprPtr object);
+    ast::ExprPtr parseMember(ast::ExprPtr object);
     ast::ExprPtr parseGrouping();
+    ast::ExprPtr parseArrayLiteral();
 
     std::span<const Token> tokens_;
     std::size_t current_ = 0;
