@@ -12,21 +12,21 @@ const Token kEof{TokenType::EndOfFile, "", {}};
 Parser::Parser(std::span<const Token> tokens) : tokens_(tokens) {}
 
 ParserResult Parser::parse() {
-    auto program = std::make_unique<ast::Program>();
+    std::vector<ast::DeclPtr> declarations;
+    const SourceLocation start = tokens_.empty() ? SourceLocation{} : tokens_.front().location;
 
     while (!atEnd()) {
-        const std::size_t start = current_;
+        const std::size_t before = current_;
         try {
-            if (auto stmt = parseDeclaration()) {
-                program->statements.push_back(std::move(stmt));
-            }
+            declarations.push_back(parseTopLevelDeclaration());
         } catch (const ParseAbort&) {
             synchronize();
-            if (current_ == start) advance();  // guarantee progress
+            if (current_ == before) advance();  // guarantee progress
         }
     }
 
-    return ParserResult{std::move(program), std::move(errors_)};
+    return ParserResult{std::make_unique<ast::Program>(std::move(declarations), start),
+                        std::move(errors_)};
 }
 
 const Token& Parser::peek(std::size_t offset) const noexcept {
