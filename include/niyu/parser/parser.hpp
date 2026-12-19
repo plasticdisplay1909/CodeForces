@@ -1,11 +1,16 @@
 #pragma once
 
 #include <cstddef>
+#include <memory>
+#include <optional>
 #include <span>
 #include <string_view>
 #include <vector>
 
-#include "niyu/ast/ast.hpp"
+#include "niyu/ast/declaration.hpp"
+#include "niyu/ast/expression.hpp"
+#include "niyu/ast/program.hpp"
+#include "niyu/ast/statement.hpp"
 #include "niyu/lexer/token.hpp"
 #include "niyu/parser/parser_error.hpp"
 #include "niyu/parser/parser_result.hpp"
@@ -37,14 +42,15 @@ private:
     void synchronize() noexcept;
 
     // Declarations (parser_declaration.cpp)
-    ast::StmtPtr parseDeclaration();
-    ast::StmtPtr parseVariableDeclaration();
-    ast::StmtPtr parseFunctionDeclaration();
-    bool matchType();  // consumes a type keyword or identifier
+    ast::DeclPtr parseTopLevelDeclaration();  // `let` or `fn` only
+    ast::StmtPtr parseDeclaration();          // block level: `let` or a statement
+    ast::DeclPtr parseVariableDeclaration();
+    ast::DeclPtr parseFunctionDeclaration();
+    ast::TypeRef parseType();
 
     // Statements (parser_statement.cpp)
     ast::StmtPtr parseStatement();
-    ast::StmtPtr parseBlock();
+    std::unique_ptr<const ast::BlockStmt> parseBlock();
     ast::StmtPtr parseIfStatement();
     ast::StmtPtr parseWhileStatement();
     ast::StmtPtr parseForStatement();
@@ -57,11 +63,12 @@ private:
     ast::ExprPtr parseExpression(int minBindingPower = 0);
     ast::ExprPtr parsePrefix();
     ast::ExprPtr parseInfix(ast::ExprPtr left, const Token& op);
+    ast::ExprPtr parseLiteral();
+    ast::ExprPtr parseGrouping();
+    ast::ExprPtr parseArrayLiteral();
     ast::ExprPtr parseCall(ast::ExprPtr callee);
     ast::ExprPtr parseIndex(ast::ExprPtr object);
     ast::ExprPtr parseMember(ast::ExprPtr object);
-    ast::ExprPtr parseGrouping();
-    ast::ExprPtr parseArrayLiteral();
 
     std::span<const Token> tokens_;
     std::size_t current_ = 0;
