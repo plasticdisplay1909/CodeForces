@@ -84,4 +84,4 @@ struct Token {
     friend bool operator==(const Token&, const Token&) = default;
 };
 
-}  // namespace niyu
+}
